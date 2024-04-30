@@ -2,7 +2,7 @@
 
 Name: gnome-menus
 Version: 3.36.0
-Release: 8%{?dist}
+Release: 9%{?dist}
 Summary:  A menu system for the GNOME project
 
 License: LGPLv2+
@@ -11,6 +11,9 @@ Source0: https://download.gnome.org/sources/gnome-menus/3.36/%{name}-%{version}.
 # https://gitlab.gnome.org/GNOME/gnome-menus/merge_requests/14
 # Puts eog back to the Utilities submenu
 Patch0: 14.patch
+# https://gitlab.com/redhat/centos-stream/rpms/gnome-menus/-/merge_requests/4
+# Move things around a bit to be more logical
+Patch1: 4.patch
 
 BuildRequires: gawk
 BuildRequires: gettext
@@ -41,6 +44,7 @@ writing applications that use the GNOME menu system.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
 
 %build
 %configure --disable-static \
@@ -80,6 +84,10 @@ cp $RPM_BUILD_ROOT%{_sysconfdir}/xdg/menus/{gnome-,}applications.menu
 %{_datadir}/gir-1.0/GMenu-3.0.gir
 
 %changelog
+* Wed Apr 17 2024 Ray Strode <rstrode@redhat.com> - 3.36.0-9
+- Move things around a bit in the menus to be more logical
+  Related: RHEL-32792
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.36.0-8
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
